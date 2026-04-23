@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
-
 import { siteConfig } from "@/lib/site";
+
+export const dynamic = "force-static";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
@@ -13,7 +14,7 @@ export default function manifest(): MetadataRoute.Manifest {
     theme_color: "#0e1627",
     icons: [
       {
-        src: "/favicon.svg",
+        src: `${siteConfig.basePath}/favicon.svg`,
         sizes: "any",
         type: "image/svg+xml",
         purpose: "any"
