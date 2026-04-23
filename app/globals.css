@@ -1,0 +1,29 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-parchment text-ink antialiased;
+}
+
+::selection {
+  background: rgba(179, 116, 61, 0.18);
+}
+
+.grid-overlay {
+  background-image: linear-gradient(rgba(255,255,255,0.18) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.18) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.rich-shadow {
+  box-shadow: 0 30px 80px rgba(14, 22, 39, 0.14);
+}
