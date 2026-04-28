@@ -1,187 +1,222 @@
 import Image from "next/image";
-import { ArrowRight, Sparkles } from "lucide-react";
+import Link from "next/link";
 
 import { SocialLinks } from "@/components/social-links";
 import { WaitlistForm } from "@/components/waitlist-form";
+import { getFeaturedProducts } from "@/lib/products";
 import { siteConfig } from "@/lib/site";
 
+export const dynamic = "force-static";
+
 export default function HomePage() {
+  const featuredProducts = getFeaturedProducts();
+
   return (
-    <main>
-      <section className="relative overflow-hidden bg-desert-glow">
-        <div className="absolute inset-0 grid-overlay opacity-20" aria-hidden="true" />
-        <div className="mx-auto grid min-h-screen max-w-7xl items-center gap-16 px-6 py-12 lg:grid-cols-[1.05fr_0.95fr] lg:px-10">
-          <div className="relative z-10 max-w-2xl">
-            <span className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/60 px-4 py-2 text-sm font-medium text-ink backdrop-blur">
-              <Sparkles className="h-4 w-4 text-bronze" aria-hidden="true" />
-              Próximo lanzamiento · Lista privada abierta
-            </span>
-            <h1 className="max-w-3xl font-display text-5xl leading-tight text-ink sm:text-6xl lg:text-7xl">
-              Joyería con una presencia orgánica, cálida y radicalmente elegante.
+    <main className="min-h-screen bg-[#0b1220] text-[#f8f0e3]">
+      <section className="relative overflow-hidden border-b border-white/10">
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(201,168,106,0.16),transparent_38%)]" />
+        <div className="mx-auto grid max-w-7xl gap-10 px-6 py-16 md:px-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:py-24">
+          <div className="relative z-10">
+            <p className="text-xs uppercase tracking-[0.24em] text-[#c9a86a]">
+              Joyería escultórica
+            </p>
+
+            <h1 className="mt-5 max-w-3xl text-5xl leading-none md:text-7xl">
+              Formas orgánicas, brillo dorado y un imaginario entre desierto y noche.
             </h1>
-            <p className="mt-6 max-w-xl text-lg leading-8 text-ink/75 sm:text-xl">
-              {siteConfig.tagline} Una landing pensada para validar demanda, captar leads y publicar
-              en GitHub Pages con build estático.
+
+            <p className="mt-6 max-w-2xl text-base leading-7 text-[#cfd6e4] md:text-lg">
+              Eugenia Silva Botto desarrolla piezas de gesto escultórico con una
+              sensibilidad cálida, sobria y contemporánea. Esta primera versión
+              presenta el universo visual de la marca y una preview de shop para
+              validar dirección estética, producto y narrativa.
             </p>
 
-            <div className="mt-10 rounded-[2rem] border border-white/50 bg-white/70 p-6 shadow-soft backdrop-blur sm:p-8">
-              <div className="mb-6 flex flex-col gap-2">
-                <h2 className="text-2xl font-semibold text-ink">{siteConfig.waitlist.title}</h2>
-                <p className="text-base leading-7 text-ink/70">{siteConfig.waitlist.description}</p>
+            <div className="mt-8 flex flex-col gap-4 sm:flex-row">
+              <Link
+                href="/shop"
+                className="inline-flex items-center justify-center rounded-full bg-[#c9a86a] px-6 py-3 text-sm font-medium text-[#0b1220] transition hover:opacity-90"
+              >
+                Shop preview
+              </Link>
+              <a
+                href="#waitlist"
+                className="inline-flex items-center justify-center rounded-full border border-white/10 px-6 py-3 text-sm text-[#f8f0e3] transition hover:border-[#c9a86a]/40 hover:bg-white/[0.03]"
+              >
+                Sumarme a la lista
+              </a>
+            </div>
+
+            <div className="mt-10 flex flex-wrap items-center gap-4 text-sm text-[#cfd6e4]">
+              <span className="rounded-full border border-white/10 px-4 py-2">
+                Sculptural jewelry
+              </span>
+              <span className="rounded-full border border-white/10 px-4 py-2">
+                Desert luxury
+              </span>
+              <span className="rounded-full border border-white/10 px-4 py-2">
+                Limited pieces
+              </span>
+            </div>
+          </div>
+
+          <div className="relative">
+            <div className="relative aspect-[4/5] overflow-hidden rounded-[36px] border border-white/10 bg-[#111827]">
+              <Image
+                src={`${siteConfig.basePath}/images/hero-necklace.png`}
+                alt="Collar escultórico dorado de Eugenia Silva Botto"
+                fill
+                priority
+                sizes="(max-width: 1024px) 100vw, 45vw"
+                className="object-cover"
+                unoptimized
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-7xl px-6 py-16 md:px-10">
+        <div className="mb-8 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+          <div className="max-w-2xl">
+            <p className="text-xs uppercase tracking-[0.22em] text-[#c9a86a]">
+              Featured pieces
+            </p>
+            <h2 className="mt-3 text-3xl md:text-4xl">
+              Una selección inicial para ver cómo conviven producto, precio y atmósfera.
+            </h2>
+          </div>
+
+          <Link
+            href="/shop"
+            className="text-sm text-[#f6e7c8] transition hover:text-[#c9a86a]"
+          >
+            Ver shop completo →
+          </Link>
+        </div>
+
+        <div className="grid gap-6 md:grid-cols-3">
+          {featuredProducts.map((product) => (
+            <Link
+              key={product.id}
+              href={`/shop/${product.slug}`}
+              className="group overflow-hidden rounded-[28px] border border-white/10 bg-[#111827] transition-transform duration-300 hover:-translate-y-1 hover:border-[#c9a86a]/40"
+            >
+              <div className="relative aspect-[4/5] overflow-hidden">
+                <Image
+                  src={product.images[0]}
+                  alt={product.name}
+                  fill
+                  sizes="(max-width: 768px) 100vw, 33vw"
+                  className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                  unoptimized
+                />
               </div>
-              <WaitlistForm />
-            </div>
 
-            <div className="mt-10 grid gap-4 sm:grid-cols-3">
-              {siteConfig.metrics.map((item) => (
-                <div
-                  key={item.value}
-                  className="rounded-3xl border border-white/40 bg-white/55 p-5 backdrop-blur"
-                >
-                  <p className="text-sm uppercase tracking-[0.2em] text-bronze">{item.value}</p>
-                  <p className="mt-2 text-sm leading-6 text-ink/75">{item.label}</p>
+              <div className="space-y-3 p-5">
+                <div className="flex items-start justify-between gap-3">
+                  <div>
+                    <p className="text-xs uppercase tracking-[0.18em] text-[#c9a86a]">
+                      {product.category}
+                    </p>
+                    <h3 className="mt-1 text-xl text-[#f8f0e3]">{product.name}</h3>
+                  </div>
+                  <p className="text-sm text-[#f6e7c8]">{product.priceLabel}</p>
                 </div>
-              ))}
-            </div>
+
+                <p className="text-sm leading-6 text-[#cfd6e4]">
+                  {product.shortDescription}
+                </p>
+              </div>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      <section className="border-y border-white/10 bg-white/[0.02]">
+        <div className="mx-auto grid max-w-7xl gap-10 px-6 py-16 md:px-10 lg:grid-cols-[0.95fr_1.05fr] lg:items-center">
+          <div className="relative aspect-[4/5] overflow-hidden rounded-[32px] border border-white/10 bg-[#111827]">
+            <Image
+              src={`${siteConfig.basePath}/images/editorial-look.png`}
+              alt="Look editorial con joyería Eugenia Silva Botto"
+              fill
+              sizes="(max-width: 1024px) 100vw, 45vw"
+              className="object-cover"
+              unoptimized
+            />
           </div>
 
-          <div className="relative z-10 lg:justify-self-end">
-            <div className="relative mx-auto grid max-w-2xl gap-5 sm:grid-cols-2">
-              <article className="relative overflow-hidden rounded-[2rem] bg-white/40 p-3 rich-shadow backdrop-blur sm:translate-y-8">
-                <Image
-                  src={siteConfig.gallery[0].src}
-                  alt={siteConfig.gallery[0].alt}
-                  width={960}
-                  height={960}
-                  priority
-                  className="aspect-[4/5] w-full rounded-[1.5rem] object-cover"
-                />
-                <p className="pt-4 text-sm font-medium text-ink/70">{siteConfig.gallery[0].caption}</p>
-              </article>
-              <article className="relative overflow-hidden rounded-[2rem] bg-ink/90 p-3 text-white rich-shadow sm:-translate-y-4">
-                <Image
-                  src={siteConfig.gallery[1].src}
-                  alt={siteConfig.gallery[1].alt}
-                  width={960}
-                  height={960}
-                  className="aspect-[4/5] w-full rounded-[1.5rem] object-cover"
-                />
-                <div className="flex items-center justify-between gap-4 px-1 pt-4">
-                  <p className="text-sm text-white/80">{siteConfig.gallery[1].caption}</p>
-                  <ArrowRight className="h-4 w-4 text-bronze" aria-hidden="true" />
-                </div>
-              </article>
-              <article className="relative overflow-hidden rounded-[2rem] bg-white/55 p-3 rich-shadow backdrop-blur sm:col-span-2">
-                <Image
-                  src={siteConfig.gallery[2].src}
-                  alt={siteConfig.gallery[2].alt}
-                  width={1600}
-                  height={900}
-                  className="aspect-[16/9] w-full rounded-[1.5rem] object-cover"
-                />
-                <div className="flex flex-col gap-2 px-1 pt-4 sm:flex-row sm:items-center sm:justify-between">
-                  <p className="text-sm font-medium text-ink/70">{siteConfig.gallery[2].caption}</p>
-                  <a
-                    href="#coleccion"
-                    className="inline-flex items-center gap-2 text-sm font-semibold text-ink hover:text-sand-700"
-                  >
-                    Ver universo visual
-                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                  </a>
-                </div>
-              </article>
-            </div>
+          <div>
+            <p className="text-xs uppercase tracking-[0.22em] text-[#c9a86a]">
+              Brand direction
+            </p>
+            <h2 className="mt-4 text-3xl md:text-5xl">
+              Una identidad visual cálida, escultórica y precisa.
+            </h2>
+            <p className="mt-6 max-w-2xl text-base leading-7 text-[#cfd6e4] md:text-lg">
+              El lenguaje de la marca se apoya en dorados intensos, fondos arena,
+              acentos azul noche y una construcción visual que mezcla claridad de
+              e-commerce con una capa editorial más expresiva.
+            </p>
+            <p className="mt-4 max-w-2xl text-base leading-7 text-[#cfd6e4] md:text-lg">
+              Esta versión del sitio está pensada para presentar una dirección clara
+              a la clienta, ordenar material existente y preparar la evolución hacia
+              un catálogo más completo.
+            </p>
           </div>
         </div>
       </section>
 
-      <section id="coleccion" className="mx-auto max-w-7xl px-6 py-24 lg:px-10">
-        <div className="grid gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:items-end">
-          <div>
-            <p className="text-sm uppercase tracking-[0.25em] text-bronze">Colección inaugural</p>
-            <h2 className="mt-4 font-display text-4xl leading-tight text-ink sm:text-5xl">
-              Un lenguaje visual inspirado en arena, metal fundido y sombras profundas.
-            </h2>
-            <p className="mt-6 max-w-xl text-lg leading-8 text-ink/75">
-              La página prioriza imágenes grandes, carga rápida, jerarquía clara y una conversión
-              directa hacia la lista de espera. Está preparada para vender una historia antes de
-              lanzar ecommerce completo.
-            </p>
+      <section className="mx-auto max-w-7xl px-6 py-16 md:px-10">
+        <div className="grid gap-6 md:grid-cols-2">
+          <div className="relative aspect-[4/5] overflow-hidden rounded-[32px] border border-white/10 bg-[#111827]">
+            <Image
+              src={`${siteConfig.basePath}/images/ring-detail.png`}
+              alt="Anillo escultórico dorado sobre tela arena"
+              fill
+              sizes="(max-width: 768px) 100vw, 50vw"
+              className="object-cover"
+              unoptimized
+            />
           </div>
-          <div className="grid gap-5 sm:grid-cols-2">
-            {siteConfig.gallery.slice(1).map((item) => (
-              <article key={item.src} className="group overflow-hidden rounded-[2rem] bg-sand-100 p-3">
-                <Image
-                  src={item.src}
-                  alt={item.alt}
-                  width={960}
-                  height={960}
-                  className="aspect-[4/5] w-full rounded-[1.5rem] object-cover transition duration-700 group-hover:scale-[1.03]"
-                />
-                <p className="px-2 pt-4 text-sm text-ink/70">{item.caption}</p>
-              </article>
-            ))}
+
+          <div className="relative aspect-[4/5] overflow-hidden rounded-[32px] border border-white/10 bg-[#111827]">
+            <Image
+              src={`${siteConfig.basePath}/images/ear-cuff.png`}
+              alt="Ear cuff dorado en primer plano"
+              fill
+              sizes="(max-width: 768px) 100vw, 50vw"
+              className="object-cover"
+              unoptimized
+            />
           </div>
         </div>
       </section>
 
-      <section id="historia" className="bg-ink text-white">
-        <div className="mx-auto grid max-w-7xl gap-12 px-6 py-24 lg:grid-cols-[1.1fr_0.9fr] lg:px-10">
+      <section
+        id="waitlist"
+        className="border-t border-white/10 bg-[linear-gradient(180deg,rgba(201,168,106,0.08),rgba(11,18,32,0))]"
+      >
+        <div className="mx-auto grid max-w-7xl gap-10 px-6 py-16 md:px-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
           <div>
-            <p className="text-sm uppercase tracking-[0.25em] text-bronze">Narrativa de marca</p>
-            <h2 className="mt-4 font-display text-4xl leading-tight sm:text-5xl">
-              Diseñada para una startup de joyería que necesita presencia editorial desde el día uno.
-            </h2>
-            <p className="mt-6 max-w-2xl text-lg leading-8 text-white/75">
-              La propuesta combina una voz de marca sofisticada con una implementación preparada
-              para despliegue estático. Sin depender de backend propio, la home puede captar emails,
-              mostrar catálogo visual, enlazar redes y posicionarse con una base SEO sólida.
+            <p className="text-xs uppercase tracking-[0.22em] text-[#c9a86a]">
+              Contacto
             </p>
-          </div>
-          <div className="rounded-[2rem] border border-white/10 bg-white/5 p-8">
-            <ul className="space-y-6 text-base leading-7 text-white/80">
-              <li>
-                <span className="block text-sm uppercase tracking-[0.25em] text-bronze">Static export</span>
-                Compatible con GitHub Pages mediante `next build` y `output: "export"`.
-              </li>
-              <li>
-                <span className="block text-sm uppercase tracking-[0.25em] text-bronze">SEO técnico</span>
-                Metadata, Open Graph, sitemap, robots y datos estructurados listos.
-              </li>
-              <li>
-                <span className="block text-sm uppercase tracking-[0.25em] text-bronze">Captación</span>
-                Formulario conectado a Formspree para validar demanda sin infraestructura extra.
-              </li>
-              <li>
-                <span className="block text-sm uppercase tracking-[0.25em] text-bronze">Escalable</span>
-                Configuración centralizada para links sociales, copy, dominio e imágenes.
-              </li>
-            </ul>
-          </div>
-        </div>
-      </section>
+            <h2 className="mt-4 text-3xl md:text-5xl">
+              Recibe novedades, lanzamientos y piezas seleccionadas.
+            </h2>
+            <p className="mt-6 max-w-xl text-base leading-7 text-[#cfd6e4] md:text-lg">
+              Si quieres seguir la evolución de la marca o consultar por piezas
+              específicas, puedes dejar tu contacto y conectar también por redes.
+            </p>
 
-      <section id="contacto" className="mx-auto max-w-7xl px-6 py-24 lg:px-10">
-        <div className="grid gap-10 rounded-[2rem] border border-sand-800/10 bg-white/70 p-8 shadow-soft backdrop-blur lg:grid-cols-[0.95fr_1.05fr] lg:p-12">
-          <div>
-            <p className="text-sm uppercase tracking-[0.25em] text-bronze">Canales de marca</p>
-            <h2 className="mt-4 font-display text-4xl leading-tight text-ink sm:text-5xl">
-              Conecta Instagram y el resto de redes desde una sola configuración.
-            </h2>
-            <p className="mt-6 max-w-xl text-lg leading-8 text-ink/75">
-              Actualiza las URLs en variables de entorno y la web mostrará solo las redes activas.
-              Esto mantiene el diseño limpio mientras la marca evoluciona.
-            </p>
-          </div>
-          <div className="space-y-6">
-            <SocialLinks />
-            <div className="rounded-[1.75rem] bg-sand-100 p-6">
-              <p className="text-sm uppercase tracking-[0.25em] text-bronze">Siguiente paso recomendado</p>
-              <p className="mt-3 text-base leading-7 text-ink/75">
-                Cuando quieras, esta base se puede extender a lookbook, catálogo, ecommerce, blog o
-                integración con Shopify sin rehacer la identidad visual.
-              </p>
+            <div className="mt-8">
+              <SocialLinks />
             </div>
+          </div>
+
+          <div className="rounded-[32px] border border-white/10 bg-white/[0.03] p-6 md:p-8">
+            <WaitlistForm />
           </div>
         </div>
       </section>
